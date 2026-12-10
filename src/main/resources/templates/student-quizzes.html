@@ -1,0 +1,26 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Student Quizzes</title>
+</head>
+<body>
+
+<h2>Available Quizzes</h2>
+
+<div th:each="quiz : ${quizzes}">
+    <h3 th:text="${quiz.title}"></h3>
+    <p th:text="${quiz.description}"></p>
+
+    <a th:href="@{/student/quiz/{id}(id=${quiz.id})}">
+        Attend Quiz
+    </a>
+    <hr>
+</div>
+
+<p th:if="${#lists.isEmpty(quizzes)}">
+    No quizzes available.
+</p>
+
+</body>
+</html>

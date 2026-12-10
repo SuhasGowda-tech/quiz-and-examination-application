@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>QuizApp - Online Examination</title>
+    <title>QuizApp | Online Examination</title>
 
     <style>
         * {
@@ -14,91 +14,174 @@
         }
 
         body {
-            font-family: Arial, sans-serif;
-            background: #f4f6fb;
-            color: #222;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f5f7ff;
+            color: #172554;
         }
 
         header {
-            background: #172554;
-            color: white;
-            padding: 22px 8%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-        }
-
-        header h2 {
-            font-size: 26px;
-        }
-
-        .hero {
-            text-align: center;
-            padding: 90px 20px;
-            background: linear-gradient(135deg, #1e3a8a, #4338ca);
+            padding: 22px 8%;
+            background: #111c3a;
             color: white;
         }
 
+        .logo {
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #60a5fa;
+        }
+
+        header p {
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+
+        .hero {
+            min-height: 510px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 70px 20px;
+            color: white;
+            background: linear-gradient(135deg, #172554, #3730a3, #2563eb);
+        }
+
+        .tag {
+            background: #ffffff20;
+            border: 1px solid #ffffff40;
+            padding: 9px 18px;
+            border-radius: 30px;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
         .hero h1 {
-            font-size: 42px;
+            font-size: clamp(36px, 5vw, 55px);
             margin-bottom: 18px;
         }
 
         .hero p {
+            color: #dbeafe;
             font-size: 18px;
-            margin-bottom: 30px;
+            max-width: 600px;
+            line-height: 1.7;
+            margin-bottom: 35px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
         }
 
         .btn {
             display: inline-block;
-            padding: 13px 28px;
-            margin: 8px;
-            border-radius: 7px;
+            padding: 14px 27px;
+            border-radius: 9px;
             text-decoration: none;
-            font-weight: bold;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+        .student {
             background: white;
             color: #1e3a8a;
         }
 
+        .admin {
+            background: #60a5fa;
+            color: #111c3a;
+        }
+
+        .register {
+            border: 1px solid white;
+            color: white;
+        }
+
         .btn:hover {
-            background: #dbeafe;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px #00000030;
         }
 
         .features {
-            padding: 55px 8%;
+            padding: 65px 8%;
             text-align: center;
         }
 
         .features h2 {
-            margin-bottom: 30px;
-            font-size: 30px;
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            margin-bottom: 38px;
         }
 
         .cards {
             display: flex;
             justify-content: center;
-            gap: 25px;
             flex-wrap: wrap;
+            gap: 25px;
         }
 
         .card {
             background: white;
-            padding: 30px;
-            width: 260px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px #00000012;
+            padding: 32px 25px;
+            width: 280px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px #17255412;
+            transition: 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+        }
+
+        .card .icon {
+            font-size: 35px;
+            margin-bottom: 15px;
         }
 
         .card h3 {
-            color: #1e3a8a;
             margin-bottom: 12px;
+            color: #1e40af;
+        }
+
+        .card p {
+            color: #64748b;
+            line-height: 1.6;
+            font-size: 14px;
         }
 
         footer {
-            background: #172554;
-            color: white;
+            background: #111c3a;
+            color: #cbd5e1;
             text-align: center;
-            padding: 20px;
+            padding: 22px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 8px;
+                text-align: center;
+            }
+
+            .hero {
+                min-height: 450px;
+            }
         }
     </style>
 </head>
@@ -106,37 +189,51 @@
 <body>
 
 <header>
-    <h2>QuizApp</h2>
-    <span>Online Quiz & Examination Platform</span>
+    <div class="logo">Quiz<span>App.</span></div>
+    <p>Online Quiz & Examination Platform</p>
 </header>
 
 <section class="hero">
-    <h1>Welcome to QuizApp!</h1>
-    <p>Test your knowledge. Improve your skills. Achieve more.</p>
+    <div class="tag">YOUR LEARNING JOURNEY STARTS HERE</div>
 
-    <a href="#" class="btn">Student Login</a>
-    <a href="#" class="btn">Admin Login</a>
-    <a href="/register" class="btn">Register</a>
+    <h1>Test Your Knowledge.<br>Challenge Yourself.</h1>
+
+    <p>
+        An online examination platform designed to make learning,
+        practicing and evaluating your knowledge easier.
+    </p>
+
+    <div class="buttons">
+        <a href="/student-login" class="btn student">Student Login</a>
+        <a href="/admin-login" class="btn admin">Admin Login</a>
+        <a href="/register" class="btn register">Create Account</a>
+    </div>
 </section>
 
 <section class="features">
-    <h2>What We Offer</h2>
+    <h2>Everything You Need to Learn</h2>
+    <p class="subtitle">A smarter way to practice and evaluate your knowledge.</p>
 
     <div class="cards">
+
         <div class="card">
+            <div class="icon">📝</div>
             <h3>Online Quizzes</h3>
-            <p>Attempt quizzes from anywhere at any time.</p>
+            <p>Attend available quizzes through a simple online examination interface.</p>
         </div>
 
         <div class="card">
+            <div class="icon">⚡</div>
             <h3>Instant Results</h3>
-            <p>View your scores immediately after completing a quiz.</p>
+            <p>Get your quiz score immediately after submitting your answers.</p>
         </div>
 
         <div class="card">
-            <h3>Track Progress</h3>
-            <p>Monitor your performance and improve your knowledge.</p>
+            <div class="icon">📊</div>
+            <h3>Track Performance</h3>
+            <p>Review your quiz results and understand your learning progress.</p>
         </div>
+
     </div>
 </section>
 
@@ -146,4 +243,3 @@
 
 </body>
 </html>
-

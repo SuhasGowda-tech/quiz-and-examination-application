@@ -13,7 +13,6 @@ import java.util.Optional;
 public class StudentService {
 
     private final StudentRepository studentRepository;
-
     private final BCryptPasswordEncoder passwordEncoder =
             new BCryptPasswordEncoder();
 
@@ -21,26 +20,23 @@ public class StudentService {
         this.studentRepository = studentRepository;
     }
 
-    // Student Registration
     public Student registerStudent(Student student) {
 
         if (studentRepository.existsByEmail(student.getEmail())) {
             throw new IllegalArgumentException("Email already registered!");
         }
 
-        String encodedPassword =
-                passwordEncoder.encode(student.getPassword());
-
-        student.setPassword(encodedPassword);
+        student.setPassword(
+                passwordEncoder.encode(student.getPassword())
+        );
 
         return studentRepository.save(student);
     }
 
-    // Student Login
     public Optional<Student> loginStudent(String email, String password) {
 
         Optional<Student> student =
-                studentRepository.findByEmail(email);
+                studentRepository.findByEmail(email.trim());
 
         if (student.isPresent() &&
                 passwordEncoder.matches(

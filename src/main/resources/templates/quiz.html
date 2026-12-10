@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Create Quiz</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f4f8;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        input, textarea, button {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Create New Quiz</h2>
+
+    <form action="/admin/quiz" method="post">
+
+        <input type="text" name="title"
+               placeholder="Quiz Title" required>
+
+        <textarea name="description"
+                  placeholder="Quiz Description"></textarea>
+
+        <input type="number" name="duration"
+               placeholder="Duration in minutes" required>
+
+        <input type="number" name="totalMarks"
+               placeholder="Total Marks" required>
+
+        <button type="submit">Create Quiz</button>
+
+    </form>
+</div>
+
+</body>
+</html>

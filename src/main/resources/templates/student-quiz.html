@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Attend Quiz</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f4f8;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+        }
+
+        .question-card {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+        }
+
+        label {
+            display: block;
+            padding: 8px;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h2 th:text="${quiz.title}">Quiz Title</h2>
+    <p th:text="${quiz.description}"></p>
+
+    <form th:action="@{/student/quiz/{id}/submit(id=${quiz.id})}"
+          method="post">
+
+        <div th:each="question, status : ${questions}"
+             class="question-card">
+
+            <h3>
+                Question <span th:text="${status.count}"></span>
+            </h3>
+
+            <p th:text="${question.questionText}"></p>
+
+            <label>
+                <input type="radio"
+                       th:name="'question_' + ${question.id}"
+                       value="A">
+                <span th:text="${question.optionA}"></span>
+            </label>
+
+            <label>
+                <input type="radio"
+                       th:name="'question_' + ${question.id}"
+                       value="B">
+                <span th:text="${question.optionB}"></span>
+            </label>
+
+            <label>
+                <input type="radio"
+                       th:name="'question_' + ${question.id}"
+                       value="C">
+                <span th:text="${question.optionC}"></span>
+            </label>
+
+            <label>
+                <input type="radio"
+                       th:name="'question_' + ${question.id}"
+                       value="D">
+                <span th:text="${question.optionD}"></span>
+            </label>
+
+        </div>
+
+        <button type="submit">Submit Quiz</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

@@ -1,162 +1,48 @@
 
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
-
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Dashboard - QuizApp</title>
-
+    <title>Student Dashboard</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
         body {
             font-family: Arial, sans-serif;
-            background: #f4f6fb;
-            color: #222;
-        }
-
-        header {
-            background: #172554;
-            color: white;
-            padding: 22px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 12px;
-        }
-
-        .nav-links a {
-            background: white;
-            color: #1e3a8a;
-            padding: 10px 18px;
-            border-radius: 6px;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        .nav-links a:hover {
-            background: #dbeafe;
-        }
-
-        .welcome {
-            background: linear-gradient(135deg, #1e3a8a, #4338ca);
-            color: white;
-            padding: 55px 8%;
-        }
-
-        .welcome h1 {
-            margin-bottom: 12px;
-        }
-
-        .content {
-            padding: 40px 8%;
-        }
-
-        .cards {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 25px;
-            margin-top: 25px;
-        }
-
-        .card {
-            background: white;
-            padding: 30px;
-            width: 260px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px #00000012;
-            transition: transform 0.2s;
-        }
-
-        .card:hover {
-            transform: translateY(-5px);
-        }
-
-        .card h3 {
-            color: #1e3a8a;
-            margin-bottom: 12px;
-        }
-
-        .card p {
-            color: #666;
-            line-height: 1.5;
-        }
-
-        footer {
+            background: #f2f4f8;
             text-align: center;
-            padding: 20px;
-            color: #666;
+            padding: 50px;
         }
 
-        @media (max-width: 600px) {
-            header {
-                flex-direction: column;
-                gap: 15px;
-            }
+        .container {
+            background: white;
+            max-width: 500px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 12px;
+        }
 
-            .cards {
-                justify-content: center;
-            }
+        a {
+            display: block;
+            margin: 15px;
+            padding: 12px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
         }
     </style>
 </head>
-
 <body>
 
-<header>
-    <h2>QuizApp</h2>
+<div class="container">
 
-    <div class="nav-links">
-        <a href="http://localhost:8080/student-login">Student Login</a>
-        <a href="/student-logout">Logout</a>
-    </div>
-</header>
+    <h2>Welcome, <span th:text="${studentName}">Student</span>!</h2>
 
-<section class="welcome">
-    <h1>
-        Welcome, <span th:text="${studentName}">Student</span>!
-    </h1>
+    <h3>Student Dashboard</h3>
 
-    <p>Ready to test your knowledge and improve your skills?</p>
-</section>
+    <a href="/student/quizzes">View Available Quizzes</a>
 
-<section class="content">
+    <a href="/student-logout">Logout</a>
 
-    <h2>Student Dashboard</h2>
-
-    <div class="cards">
-
-        <div class="card">
-            <h3>Available Quizzes</h3>
-            <p>Explore quizzes and test your knowledge.</p>
-        </div>
-
-        <div class="card">
-            <h3>My Results</h3>
-            <p>Check your examination scores and performance.</p>
-        </div>
-
-        <div class="card">
-            <h3>My Profile</h3>
-            <p>View your student account information.</p>
-        </div>
-
-    </div>
-
-</section>
-
-<footer>
-    <p>© 2026 QuizApp | Student Portal</p>
-</footer>
+</div>
 
 </body>
 </html>

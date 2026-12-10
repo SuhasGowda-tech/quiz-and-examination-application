@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Available Quizzes</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f4f8;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .quiz-card {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+        }
+
+        a {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Available Quizzes</h2>
+
+    <div th:each="quiz : ${quizzes}" class="quiz-card">
+
+        <h3 th:text="${quiz.title}">Quiz Title</h3>
+
+        <p th:text="${quiz.description}">Description</p>
+
+        <p>
+            Duration:
+            <span th:text="${quiz.duration}"></span> minutes
+        </p>
+
+        <p>
+            Total Marks:
+            <span th:text="${quiz.totalMarks}"></span>
+        </p>
+
+        <a th:href="@{/admin/questions/{id}(id=${quiz.id})}">
+            Add Questions
+        </a>
+
+    </div>
+
+    <p th:if="${#lists.isEmpty(quizzes)}">
+        No quizzes available yet.
+    </p>
+
+    <a href="/admin/quiz">Create Another Quiz</a>
+</div>
+
+</body>
+</html>

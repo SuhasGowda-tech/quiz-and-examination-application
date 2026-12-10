@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | QuizApp</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+        }
+
+        header {
+            background: #243b55;
+            color: white;
+            padding: 22px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .container {
+            padding: 40px;
+        }
+
+        h2 {
+            margin-bottom: 25px;
+            color: #243b55;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .card h3 {
+            color: #243b55;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #777;
+            margin-bottom: 20px;
+        }
+
+        .card a {
+            display: inline-block;
+            background: #243b55;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+
+        .logout {
+            color: white;
+            text-decoration: none;
+            background: #d9534f;
+            padding: 10px 18px;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2 style="color:white; margin:0;">QuizApp - Admin Panel</h2>
+    <a href="/" class="logout">Logout</a>
+</header>
+
+<div class="container">
+
+    <h2>Welcome, Administrator!</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Manage Questions</h3>
+            <p>Add, update and delete quiz questions.</p>
+            <a href="#">Manage</a>
+        </div>
+
+        <div class="card">
+            <h3>Manage Students</h3>
+            <p>View registered student information.</p>
+            <a href="#">View Students</a>
+        </div>
+
+        <div class="card">
+            <h3>Manage Exams</h3>
+            <p>Organize and manage examinations.</p>
+            <a href="#">Manage Exams</a>
+        </div>
+
+        <div class="card">
+            <h3>View Results</h3>
+            <p>Check student examination results.</p>
+            <a href="#">View Results</a>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

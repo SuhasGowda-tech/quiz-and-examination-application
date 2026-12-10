@@ -21,13 +21,11 @@ public class StudentController {
         this.studentService = studentService;
     }
 
-    // Registration Page
     @GetMapping("/register")
     public String showRegistrationPage() {
         return "register";
     }
 
-    // Process Registration
     @PostMapping("/register")
     public String registerStudent(
             @RequestParam String name,
@@ -45,10 +43,8 @@ public class StudentController {
             Student student = new Student(name, email, password);
             studentService.registerStudent(student);
 
-            model.addAttribute(
-                    "message",
-                    "Registration successful! Please login."
-            );
+            model.addAttribute("message",
+                    "Registration successful! Please login.");
 
             return "student-login";
 
@@ -58,13 +54,11 @@ public class StudentController {
         }
     }
 
-    // Login Page
     @GetMapping("/student-login")
     public String showLoginPage() {
         return "student-login";
     }
 
-    // Process Login
     @PostMapping("/student-login")
     public String loginStudent(
             @RequestParam String email,
@@ -85,7 +79,6 @@ public class StudentController {
         return "student-login";
     }
 
-    // Student Dashboard
     @GetMapping("/student-dashboard")
     public String studentDashboard(
             HttpSession session,
@@ -95,15 +88,12 @@ public class StudentController {
             return "redirect:/student-login";
         }
 
-        model.addAttribute(
-                "studentName",
-                session.getAttribute("studentName")
-        );
+        model.addAttribute("studentName",
+                session.getAttribute("studentName"));
 
         return "student-dashboard";
     }
 
-    // Logout
     @GetMapping("/student-logout")
     public String logoutStudent(HttpSession session) {
         session.invalidate();
