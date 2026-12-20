@@ -1,123 +1,334 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard | QuizApp</title>
+    <title>Admin Dashboard | QuizMaster</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
         }
 
         body {
-            font-family: Arial, sans-serif;
-            background: #f4f6f9;
+            background: #f4f5fb;
+            color: #292744;
         }
 
-        header {
-            background: #243b55;
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            background: linear-gradient(180deg, #21194b, #39276f);
+            padding: 30px 20px;
             color: white;
-            padding: 22px 40px;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 800;
+            margin-bottom: 45px;
+        }
+
+        .logo span {
+            color: #b9a7ff;
+        }
+
+        .menu-title {
+            color: #a99bd8;
+            font-size: 11px;
+            margin: 25px 12px 12px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .menu a {
+            display: block;
+            text-decoration: none;
+            color: #ded8f8;
+            padding: 13px 14px;
+            margin: 7px 0;
+            border-radius: 9px;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background: rgba(255,255,255,0.15);
+            color: white;
+        }
+
+        .main {
+            margin-left: 250px;
+            padding: 30px 40px;
+        }
+
+        .topbar {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            margin-bottom: 35px;
+            gap: 15px;
         }
 
-        .container {
-            padding: 40px;
+        .topbar h1 {
+            font-size: 25px;
         }
 
-        h2 {
-            margin-bottom: 25px;
-            color: #243b55;
+        .topbar p {
+            color: #88869e;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .admin-profile {
+            background: white;
+            padding: 11px 18px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+            font-size: 13px;
+        }
+
+        .welcome {
+            background: linear-gradient(110deg, #6245c5, #9271ee);
+            padding: 30px;
+            border-radius: 18px;
+            color: white;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 25px rgba(98,69,197,0.2);
+        }
+
+        .welcome h2 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            font-size: 13px;
+            color: #eee8ff;
+        }
+
+        .section-heading {
+            font-size: 18px;
+            margin-bottom: 18px;
         }
 
         .cards {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 25px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
         }
 
         .card {
             background: white;
-            padding: 30px;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.035);
+            transition: 0.3s;
+            border: 1px solid #eeeefa;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.07);
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
             border-radius: 12px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            background: #eee9ff;
+            font-size: 23px;
+            margin-bottom: 18px;
         }
 
         .card h3 {
-            color: #243b55;
-            margin-bottom: 12px;
+            font-size: 16px;
+            margin-bottom: 8px;
         }
 
         .card p {
-            color: #777;
-            margin-bottom: 20px;
+            color: #89879d;
+            font-size: 12px;
+            line-height: 1.7;
+            min-height: 40px;
         }
 
         .card a {
             display: inline-block;
-            background: #243b55;
+            margin-top: 18px;
+            background: #6c4bd0;
             color: white;
-            padding: 10px 18px;
-            border-radius: 6px;
             text-decoration: none;
+            padding: 10px 17px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
         }
 
-        .logout {
-            color: white;
-            text-decoration: none;
-            background: #d9534f;
-            padding: 10px 18px;
-            border-radius: 6px;
+        .card a:hover {
+            background: #4930a2;
+        }
+
+        .student-count {
+            font-size: 28px;
+            font-weight: 800;
+            color: #6245c5;
+            margin-top: 12px;
+        }
+
+        .bottom-note {
+            margin-top: 35px;
+            padding: 18px;
+            background: white;
+            border-radius: 12px;
+            color: #77758e;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        @media(max-width: 750px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+
+            .logo {
+                margin-bottom: 15px;
+            }
+
+            .menu-title {
+                display: none;
+            }
+
+            .menu {
+                display: flex;
+                flex-wrap: wrap;
+            }
+
+            .menu a {
+                padding: 9px;
+                margin: 3px;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 22px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
         }
     </style>
 </head>
 
 <body>
 
-<header>
-    <h2 style="color:white; margin:0;">QuizApp - Admin Panel</h2>
-    <a href="/" class="logout">Logout</a>
-</header>
+<aside class="sidebar">
 
-<div class="container">
+    <div class="logo">QUIZ<span>MASTER</span></div>
 
-    <h2>Welcome, Administrator!</h2>
+    <div class="menu-title">Main Menu</div>
 
-    <div class="cards">
+    <nav class="menu">
+        <a th:href="@{/admin-dashboard}" class="active">🏠 Dashboard</a>
+        <a th:href="@{/admin/quiz}">➕ Create Quiz</a>
+        <a th:href="@{/admin/quizzes}">📚 Manage Quizzes</a>
+        <a th:href="@{/admin/students}">👨‍🎓 Students</a>
+        <a th:href="@{/admin/results}">📊 Results</a>
+        <a th:href="@{/admin-logout}">🚪 Logout</a>
+    </nav>
 
-        <div class="card">
-            <h3>Manage Questions</h3>
-            <p>Add, update and delete quiz questions.</p>
-            <a href="#">Manage</a>
+</aside>
+
+<main class="main">
+
+    <div class="topbar">
+        <div>
+            <h1>Admin Dashboard</h1>
+            <p>Manage your online examination platform.</p>
         </div>
 
-        <div class="card">
-            <h3>Manage Students</h3>
-            <p>View registered student information.</p>
-            <a href="#">View Students</a>
+        <div class="admin-profile">
+            👤 <span th:text="${adminName}">Quiz Admin</span>
         </div>
-
-        <div class="card">
-            <h3>Manage Exams</h3>
-            <p>Organize and manage examinations.</p>
-            <a href="#">Manage Exams</a>
-        </div>
-
-        <div class="card">
-            <h3>View Results</h3>
-            <p>Check student examination results.</p>
-            <a href="#">View Results</a>
-        </div>
-
     </div>
 
-</div>
+    <section class="welcome">
+        <h2>Welcome back, <span th:text="${adminName}">Admin</span>! 👋</h2>
+        <p>
+            Your control centre for creating examinations,
+            managing questions and monitoring student performance.
+        </p>
+    </section>
+
+    <h2 class="section-heading">Examination Management</h2>
+
+    <section class="cards">
+
+        <div class="card">
+            <div class="card-icon">➕</div>
+            <h3>Create New Quiz</h3>
+            <p>Create an examination by entering its title, description, duration and total marks.</p>
+            <a th:href="@{/admin/quiz}">Create Quiz →</a>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">📚</div>
+            <h3>Manage Quizzes</h3>
+            <p>View your existing quizzes and access their question management pages.</p>
+            <a th:href="@{/admin/quizzes}">View Quizzes →</a>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">📝</div>
+            <h3>Add Questions</h3>
+            <p>Select an existing quiz and add multiple-choice questions with correct answers.</p>
+            <a th:href="@{/admin/quizzes}">Select Quiz →</a>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">👨‍🎓</div>
+            <h3>Student Management</h3>
+            <p>View registered students, their names and email addresses.</p>
+            <div class="student-count"
+                 th:text="${studentCount}">0</div>
+            <a th:href="@{/admin/students}">View Students →</a>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">📊</div>
+            <h3>Student Results</h3>
+            <p>View student examination attempts, marks and performance.</p>
+            <a th:href="@{/admin/results}">View Results →</a>
+        </div>
+
+    </section>
+
+    <div class="bottom-note">
+        © 2026 QuizMaster | Online Quiz and Examination Application
+    </div>
+
+</main>
 
 </body>
 </html>

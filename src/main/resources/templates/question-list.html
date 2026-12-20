@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Question List | QuizApp</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f4f8;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            color: #243b64;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .question-card {
+            border: 1px solid #ddd;
+            border-radius: 9px;
+            padding: 20px;
+            margin: 18px 0;
+        }
+
+        .question-title {
+            font-weight: bold;
+            font-size: 17px;
+            margin-bottom: 14px;
+            color: #243b64;
+        }
+
+        .option {
+            padding: 8px;
+            margin: 5px 0;
+            background: #f5f6fa;
+            border-radius: 5px;
+        }
+
+        .answer {
+            color: #168044;
+            font-weight: bold;
+            margin-top: 12px;
+        }
+
+        .marks {
+            color: #666;
+            margin-top: 8px;
+            font-size: 14px;
+        }
+
+        .empty {
+            background: #fff8e5;
+            padding: 18px;
+            border-radius: 7px;
+            color: #755b13;
+            margin-top: 20px;
+        }
+
+        .add-button {
+            display: inline-block;
+            background: #3156a3;
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            border-radius: 6px;
+            margin-top: 15px;
+        }
+
+        .back {
+            display: block;
+            margin-top: 20px;
+            color: #3156a3;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Quiz Questions</h1>
+
+    <p class="subtitle">
+        Quiz:
+        <strong th:text="${quiz.title}"></strong>
+    </p>
+
+    <p>
+        Total Questions:
+        <strong th:text="${#lists.size(questions)}"></strong>
+    </p>
+
+    <div th:if="${#lists.isEmpty(questions)}" class="empty">
+        No questions have been added to this quiz yet.
+    </div>
+
+    <div th:each="question, stat : ${questions}"
+         class="question-card">
+
+        <div class="question-title">
+            <span th:text="${stat.count}"></span>.
+            <span th:text="${question.questionText}"></span>
+        </div>
+
+        <div class="option">
+            A. <span th:text="${question.optionA}"></span>
+        </div>
+
+        <div class="option">
+            B. <span th:text="${question.optionB}"></span>
+        </div>
+
+        <div class="option">
+            C. <span th:text="${question.optionC}"></span>
+        </div>
+
+        <div class="option">
+            D. <span th:text="${question.optionD}"></span>
+        </div>
+
+        <div class="answer">
+            Correct Answer:
+            <span th:text="${question.correctAnswer}"></span>
+        </div>
+
+        <div class="marks">
+            Marks:
+            <span th:text="${question.marks}"></span>
+        </div>
+
+    </div>
+
+    <a class="add-button"
+       th:href="@{/admin/quiz/{id}/questions/add(id=${quiz.id})}">
+        + Add Another Question
+    </a>
+
+    <a class="back" th:href="@{/admin/quizzes}">
+        ← Back to Quiz List
+    </a>
+
+</div>
+
+</body>
+</html>

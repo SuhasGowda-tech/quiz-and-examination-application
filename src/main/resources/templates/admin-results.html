@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Results | QuizMaster</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f4f5fb;
+            color: #25233a;
+        }
+
+        .sidebar {
+            position: fixed;
+            width: 245px;
+            height: 100vh;
+            background: #292044;
+            padding: 30px 20px;
+            color: white;
+        }
+
+        .sidebar h2 {
+            margin-bottom: 35px;
+            font-size: 23px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #ddd8ed;
+            text-decoration: none;
+            padding: 13px 15px;
+            margin-bottom: 10px;
+            border-radius: 9px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #7046d3;
+            color: white;
+        }
+
+        .main {
+            margin-left: 245px;
+            padding: 35px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 27px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th, td {
+            padding: 15px 12px;
+            text-align: left;
+            border-bottom: 1px solid #eeeaf5;
+            font-size: 13px;
+        }
+
+        th {
+            background: #f5f1ff;
+            color: #5937a7;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background: #faf9ff;
+        }
+
+        .score {
+            color: #16834a;
+            font-weight: 700;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 35px;
+            color: #777;
+        }
+
+        .back {
+            color: #7046d3;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        @media(max-width: 700px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>QuizMaster</h2>
+
+    <a href="/admin-dashboard">Dashboard</a>
+    <a href="/admin/quiz">Create Quiz</a>
+    <a href="/admin/quizzes">Manage Quizzes</a>
+    <a href="/admin/students">Students</a>
+    <a href="/admin/results" class="active">Student Results</a>
+    <a href="/admin-logout">Logout</a>
+</div>
+
+<div class="main">
+
+    <div class="header">
+        <div>
+            <h1>Student Results</h1>
+            <p>View student quiz attempts and performance.</p>
+        </div>
+
+        <a class="back" href="/admin-dashboard">Back to Dashboard</a>
+    </div>
+
+    <div class="card">
+
+        <table>
+            <thead>
+            <tr>
+                <th>Attempt ID</th>
+                <th>Student Name</th>
+                <th>Email</th>
+                <th>Quiz Title</th>
+                <th>Score</th>
+                <th>Total Marks</th>
+                <th>Attempt Date & Time</th>
+            </tr>
+            </thead>
+
+            <tbody>
+
+            <tr th:each="attempt : ${attempts}">
+
+                <td th:text="${attempt.id}"></td>
+
+                <td th:text="${attempt.student.name}"></td>
+
+                <td th:text="${attempt.student.email}"></td>
+
+                <td th:text="${attempt.quiz.title}"></td>
+
+                <td class="score"
+                    th:text="${attempt.score}">
+                </td>
+
+                <td th:text="${attempt.totalMarks}"></td>
+
+                <td th:text="${#temporals.format(attempt.attemptedAt, 'dd-MM-yyyy HH:mm')}"></td>
+
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(attempts)}">
+                <td colspan="7" class="empty">
+                    No quiz attempts recorded yet.
+                </td>
+            </tr>
+
+            </tbody>
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

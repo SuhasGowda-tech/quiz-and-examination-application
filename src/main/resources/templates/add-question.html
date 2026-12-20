@@ -1,69 +1,159 @@
 
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <title>Available Quizzes</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Questions | QuizApp</title>
+
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
             font-family: Arial, sans-serif;
             background: #f2f4f8;
-            padding: 30px;
+            padding: 30px 15px;
         }
 
         .container {
-            max-width: 800px;
+            max-width: 700px;
             margin: auto;
-        }
-
-        .quiz-card {
             background: white;
-            padding: 20px;
-            margin: 15px 0;
-            border-radius: 10px;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
         }
 
-        a {
-            display: inline-block;
-            background: #2563eb;
+        h1 {
+            color: #243b64;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .quiz-name {
+            background: #eef3ff;
+            padding: 14px;
+            border-radius: 7px;
+            margin-bottom: 22px;
+            color: #243b64;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin: 16px 0 7px;
+            color: #333;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 85px;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #3156a3;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            background: #3156a3;
             color: white;
-            padding: 10px 15px;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #243b64;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 18px;
+            color: #3156a3;
             text-decoration: none;
-            border-radius: 5px;
         }
     </style>
 </head>
+
 <body>
 
 <div class="container">
-    <h2>Available Quizzes</h2>
 
-    <div th:each="quiz : ${quizzes}" class="quiz-card">
+    <h1>Add MCQ Question</h1>
+    <p class="subtitle">Enter the question and its four answer options.</p>
 
-        <h3 th:text="${quiz.title}">Quiz Title</h3>
-
-        <p th:text="${quiz.description}">Description</p>
-
-        <p>
-            Duration:
-            <span th:text="${quiz.duration}"></span> minutes
-        </p>
-
-        <p>
-            Total Marks:
-            <span th:text="${quiz.totalMarks}"></span>
-        </p>
-
-        <a th:href="@{/admin/questions/{id}(id=${quiz.id})}">
-            Add Questions
-        </a>
-
+    <div class="quiz-name">
+        <strong>Quiz:</strong>
+        <span th:text="${quiz.title}"></span>
     </div>
 
-    <p th:if="${#lists.isEmpty(quizzes)}">
-        No quizzes available yet.
-    </p>
+    <form th:action="@{/admin/quiz/{id}/questions/add(id=${quiz.id})}"
+          method="post">
 
-    <a href="/admin/quiz">Create Another Quiz</a>
+        <label>Question</label>
+        <textarea name="questionText"
+                  placeholder="Enter your question"
+                  required></textarea>
+
+        <label>Option A</label>
+        <input type="text" name="optionA"
+               placeholder="Enter option A" required>
+
+        <label>Option B</label>
+        <input type="text" name="optionB"
+               placeholder="Enter option B" required>
+
+        <label>Option C</label>
+        <input type="text" name="optionC"
+               placeholder="Enter option C" required>
+
+        <label>Option D</label>
+        <input type="text" name="optionD"
+               placeholder="Enter option D" required>
+
+        <label>Correct Answer</label>
+        <select name="correctAnswer" required>
+            <option value="">Select correct answer</option>
+            <option value="A">Option A</option>
+            <option value="B">Option B</option>
+            <option value="C">Option C</option>
+            <option value="D">Option D</option>
+        </select>
+
+        <label>Marks</label>
+        <input type="number" name="marks"
+               min="1" value="1" required>
+
+        <button type="submit">Save Question</button>
+
+    </form>
+
+    <a class="back"
+       th:href="@{/admin/quizzes}">
+        ← Back to Quiz List
+    </a>
+
 </div>
 
 </body>

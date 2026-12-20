@@ -1,0 +1,275 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Management | QuizMaster</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f4f5fb;
+            color: #292744;
+        }
+
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            background: linear-gradient(180deg, #21194b, #39276f);
+            padding: 30px 20px;
+            color: white;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 800;
+            margin-bottom: 45px;
+        }
+
+        .logo span {
+            color: #b9a7ff;
+        }
+
+        .menu-title {
+            color: #a99bd8;
+            font-size: 11px;
+            margin: 25px 12px 12px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .menu a {
+            display: block;
+            text-decoration: none;
+            color: #ded8f8;
+            padding: 13px 14px;
+            margin: 7px 0;
+            border-radius: 9px;
+            font-size: 13px;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background: rgba(255,255,255,0.15);
+            color: white;
+        }
+
+        .main {
+            margin-left: 250px;
+            padding: 35px 40px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 25px;
+        }
+
+        .subtitle {
+            color: #88869e;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .back {
+            background: #6c4bd0;
+            color: white;
+            text-decoration: none;
+            padding: 11px 18px;
+            border-radius: 8px;
+            font-size: 12px;
+        }
+
+        .stats {
+            background: linear-gradient(110deg, #6245c5, #9271ee);
+            color: white;
+            padding: 25px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+        }
+
+        .stats p {
+            font-size: 13px;
+            color: #eee8ff;
+        }
+
+        .stats h2 {
+            font-size: 35px;
+            margin-top: 8px;
+        }
+
+        .table-container {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.035);
+            overflow-x: auto;
+        }
+
+        .table-heading {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 550px;
+        }
+
+        th {
+            background: #f1edff;
+            color: #4930a2;
+            text-align: left;
+            padding: 15px;
+            font-size: 12px;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #eeeefa;
+            font-size: 13px;
+            color: #55536d;
+        }
+
+        tr:hover td {
+            background: #faf9ff;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #89879d;
+        }
+
+        @media(max-width: 750px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+
+            .logo {
+                margin-bottom: 15px;
+            }
+
+            .menu-title {
+                display: none;
+            }
+
+            .menu {
+                display: flex;
+                flex-wrap: wrap;
+            }
+
+            .menu a {
+                padding: 9px;
+                margin: 3px;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 22px;
+            }
+
+            .topbar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+    <div class="logo">QUIZ<span>MASTER</span></div>
+
+    <div class="menu-title">Main Menu</div>
+
+    <nav class="menu">
+        <a th:href="@{/admin-dashboard}">🏠 Dashboard</a>
+        <a th:href="@{/admin/quiz}">➕ Create Quiz</a>
+        <a th:href="@{/admin/quizzes}">📚 Manage Quizzes</a>
+        <a th:href="@{/admin/students}" class="active">👨‍🎓 Students</a>
+        <a th:href="@{/admin/results}">📊 Results</a>
+        <a th:href="@{/admin-logout}">🚪 Logout</a>
+    </nav>
+
+</aside>
+
+<main class="main">
+
+    <div class="topbar">
+        <div>
+            <h1>Student Management</h1>
+            <p class="subtitle">View all registered students on QuizMaster.</p>
+        </div>
+
+        <a class="back" th:href="@{/admin-dashboard}">
+            ← Back to Dashboard
+        </a>
+    </div>
+
+    <section class="stats">
+        <p>Total Registered Students</p>
+        <h2 th:text="${studentCount}">0</h2>
+    </section>
+
+    <section class="table-container">
+
+        <h2 class="table-heading">Registered Student Details</h2>
+
+        <table>
+            <thead>
+            <tr>
+                <th>Student ID</th>
+                <th>Student Name</th>
+                <th>Email Address</th>
+            </tr>
+            </thead>
+
+            <tbody>
+
+            <tr th:each="student : ${students}">
+                <td th:text="${student.id}">1</td>
+                <td th:text="${student.name}">Student Name</td>
+                <td th:text="${student.email}">student@email.com</td>
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(students)}">
+                <td colspan="3" class="empty">
+                    No students have registered yet.
+                </td>
+            </tr>
+
+            </tbody>
+        </table>
+
+    </section>
+
+</main>
+
+</body>
+</html>

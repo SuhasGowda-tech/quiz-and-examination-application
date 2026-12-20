@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Quiz | GSKSJTI Exam Club</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #f3f0ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 550px;
+            background: white;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.10);
+        }
+
+        h1 {
+            color: #4527a0;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #777;
+            margin-bottom: 28px;
+        }
+
+        label {
+            display: block;
+            margin: 17px 0 8px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            background: #5e35b1;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #4527a0;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #5e35b1;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Create New Quiz</h1>
+    <p class="subtitle">GSKSJTI Exam Club – Admin Portal</p>
+
+    <form th:action="@{/admin/quiz}" method="post">
+
+        <label for="title">Quiz Title</label>
+        <input type="text" id="title" name="title"
+               placeholder="Enter quiz title" required>
+
+        <label for="description">Description</label>
+        <textarea id="description" name="description"
+                  placeholder="Enter quiz description" required></textarea>
+
+        <label for="duration">Duration (minutes)</label>
+        <input type="number" id="duration" name="duration"
+               min="1" placeholder="Example: 30" required>
+
+        <label for="totalMarks">Total Marks</label>
+        <input type="number" id="totalMarks" name="totalMarks"
+               min="1" placeholder="Example: 50" required>
+
+        <button type="submit">Create Quiz</button>
+
+    </form>
+
+    <a class="back" th:href="@{/admin-dashboard}">
+        ← Back to Admin Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

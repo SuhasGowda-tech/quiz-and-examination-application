@@ -4,183 +4,263 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>QuizApp | Online Examination</title>
+    <title>QuizMaster | Online Examination</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
         }
 
         body {
-            font-family: 'Segoe UI', Arial, sans-serif;
-            background: #f5f7ff;
-            color: #172554;
+            background: #f7f8ff;
+            color: #202044;
         }
 
         header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 22px 8%;
-            background: #111c3a;
+            padding: 20px 8%;
+            background: #171536;
             color: white;
         }
 
         .logo {
-            font-size: 27px;
+            font-size: 25px;
             font-weight: 800;
-            letter-spacing: 1px;
         }
 
         .logo span {
-            color: #60a5fa;
+            color: #a78bfa;
         }
 
-        header p {
-            color: #cbd5e1;
-            font-size: 14px;
+        .header-tag {
+            font-size: 12px;
+            color: #c5c3dc;
         }
 
         .hero {
-            min-height: 510px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
+            padding: 85px 20px 100px;
             text-align: center;
-            padding: 70px 20px;
             color: white;
-            background: linear-gradient(135deg, #172554, #3730a3, #2563eb);
+            background:
+                    radial-gradient(circle at 80% 20%, #7655c9 0, transparent 30%),
+                    linear-gradient(135deg, #171536, #30236b, #5840a4);
         }
 
         .tag {
-            background: #ffffff20;
-            border: 1px solid #ffffff40;
-            padding: 9px 18px;
+            display: inline-block;
+            background: #ffffff18;
+            border: 1px solid #ffffff35;
+            padding: 9px 20px;
             border-radius: 30px;
-            font-size: 13px;
+            font-size: 11px;
+            letter-spacing: 1.5px;
             margin-bottom: 25px;
         }
 
         .hero h1 {
-            font-size: clamp(36px, 5vw, 55px);
-            margin-bottom: 18px;
+            font-size: clamp(36px, 5vw, 57px);
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #c4b5fd;
         }
 
         .hero p {
-            color: #dbeafe;
-            font-size: 18px;
-            max-width: 600px;
-            line-height: 1.7;
-            margin-bottom: 35px;
+            max-width: 650px;
+            margin: auto;
+            color: #dedbf5;
+            font-size: 15px;
+            line-height: 1.9;
         }
 
-        .buttons {
+        .portal-section {
+            max-width: 1050px;
+            margin: -45px auto 0;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .portal-heading {
+            text-align: center;
+            margin-bottom: 25px;
+            color: white;
+            font-size: 14px;
+        }
+
+        .portal-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .portal-card {
+            background: white;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 12px 35px #17153615;
+            transition: 0.3s;
+            border: 1px solid #eeeafa;
+        }
+
+        .portal-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 18px 40px #17153620;
+        }
+
+        .portal-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
             display: flex;
+            align-items: center;
             justify-content: center;
-            flex-wrap: wrap;
-            gap: 15px;
+            font-size: 28px;
+            margin-bottom: 22px;
         }
 
-        .btn {
+        .student-icon {
+            background: #ede9fe;
+        }
+
+        .admin-icon {
+            background: #e0e7ff;
+        }
+
+        .portal-card h2 {
+            font-size: 21px;
+            margin-bottom: 10px;
+        }
+
+        .portal-card p {
+            color: #77758e;
+            font-size: 13px;
+            line-height: 1.8;
+            min-height: 70px;
+        }
+
+        .portal-btn {
             display: inline-block;
-            padding: 14px 27px;
-            border-radius: 9px;
             text-decoration: none;
-            font-weight: 700;
+            margin-top: 22px;
+            padding: 12px 23px;
+            border-radius: 9px;
+            color: white;
+            font-size: 13px;
+            font-weight: 600;
             transition: 0.2s;
         }
 
-        .student {
-            background: white;
-            color: #1e3a8a;
+        .student-btn {
+            background: #7051c9;
         }
 
-        .admin {
-            background: #60a5fa;
-            color: #111c3a;
+        .admin-btn {
+            background: #303c91;
         }
 
-        .register {
-            border: 1px solid white;
-            color: white;
+        .portal-btn:hover {
+            opacity: 0.85;
+            transform: translateY(-2px);
         }
 
-        .btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px #00000030;
+        .register-line {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 13px;
+            color: #77758e;
+        }
+
+        .register-line a {
+            color: #6544be;
+            font-weight: 700;
+            text-decoration: none;
         }
 
         .features {
-            padding: 65px 8%;
+            padding: 90px 8% 75px;
             text-align: center;
         }
 
         .features h2 {
-            font-size: 32px;
-            margin-bottom: 12px;
+            font-size: 29px;
+            margin-bottom: 10px;
         }
 
         .subtitle {
-            color: #64748b;
-            margin-bottom: 38px;
+            color: #85839a;
+            font-size: 13px;
+            margin-bottom: 40px;
         }
 
-        .cards {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 25px;
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            max-width: 1050px;
+            margin: auto;
         }
 
-        .card {
+        .feature {
             background: white;
-            padding: 32px 25px;
-            width: 280px;
+            padding: 30px 22px;
             border-radius: 15px;
-            box-shadow: 0 8px 25px #17255412;
-            transition: 0.2s;
+            box-shadow: 0 5px 22px #17153609;
         }
 
-        .card:hover {
-            transform: translateY(-6px);
-        }
-
-        .card .icon {
-            font-size: 35px;
+        .feature-icon {
+            font-size: 34px;
             margin-bottom: 15px;
         }
 
-        .card h3 {
-            margin-bottom: 12px;
-            color: #1e40af;
+        .feature h3 {
+            font-size: 15px;
+            margin-bottom: 10px;
         }
 
-        .card p {
-            color: #64748b;
-            line-height: 1.6;
-            font-size: 14px;
+        .feature p {
+            font-size: 12px;
+            color: #85839a;
+            line-height: 1.8;
         }
 
         footer {
-            background: #111c3a;
-            color: #cbd5e1;
+            background: #171536;
+            color: #c5c3dc;
             text-align: center;
-            padding: 22px;
-            font-size: 14px;
+            padding: 25px 15px;
+            font-size: 12px;
         }
 
-        @media (max-width: 600px) {
+        @media(max-width: 700px) {
             header {
                 flex-direction: column;
-                gap: 8px;
-                text-align: center;
+                gap: 7px;
+            }
+
+            .portal-grid,
+            .feature-grid {
+                grid-template-columns: 1fr;
             }
 
             .hero {
-                min-height: 450px;
+                padding: 65px 20px 85px;
+            }
+
+            .portal-card {
+                padding: 27px;
+            }
+
+            .features {
+                padding-top: 65px;
             }
         }
     </style>
@@ -189,56 +269,108 @@
 <body>
 
 <header>
-    <div class="logo">Quiz<span>App.</span></div>
-    <p>Online Quiz & Examination Platform</p>
+    <div class="logo">Quiz<span>Master.</span></div>
+    <div class="header-tag">ONLINE QUIZ & EXAMINATION PLATFORM</div>
 </header>
 
 <section class="hero">
-    <div class="tag">YOUR LEARNING JOURNEY STARTS HERE</div>
 
-    <h1>Test Your Knowledge.<br>Challenge Yourself.</h1>
+    <div class="tag">SMARTER LEARNING STARTS HERE</div>
+
+    <h1>Knowledge Meets<br><span>Opportunity.</span></h1>
 
     <p>
-        An online examination platform designed to make learning,
-        practicing and evaluating your knowledge easier.
+        An interactive online examination platform where students
+        challenge their knowledge and administrators manage
+        examinations with ease.
     </p>
 
-    <div class="buttons">
-        <a href="/student-login" class="btn student">Student Login</a>
-        <a href="/admin-login" class="btn admin">Admin Login</a>
-        <a href="/register" class="btn register">Create Account</a>
+</section>
+
+<section class="portal-section">
+
+    <h3 class="portal-heading">CHOOSE YOUR PORTAL</h3>
+
+    <div class="portal-grid">
+
+        <div class="portal-card">
+
+            <div class="portal-icon student-icon">🎓</div>
+
+            <h2>Student Portal</h2>
+
+            <p>
+                Access available examinations, attempt quizzes,
+                evaluate your knowledge and track your academic progress.
+            </p>
+
+            <a href="/student-login" class="portal-btn student-btn">
+                Student Login →
+            </a>
+
+        </div>
+
+        <div class="portal-card">
+
+            <div class="portal-icon admin-icon">🛡️</div>
+
+            <h2>Admin Portal</h2>
+
+            <p>
+                Access the administration dashboard, create examinations,
+                manage questions and organize the quiz platform.
+            </p>
+
+            <a href="/admin-login" class="portal-btn admin-btn">
+                Admin Login →
+            </a>
+
+        </div>
+
     </div>
+
+    <div class="register-line">
+        New student? <a href="/register">Create your student account</a>
+    </div>
+
 </section>
 
 <section class="features">
-    <h2>Everything You Need to Learn</h2>
-    <p class="subtitle">A smarter way to practice and evaluate your knowledge.</p>
 
-    <div class="cards">
+    <h2>Everything in One Platform</h2>
 
-        <div class="card">
-            <div class="icon">📝</div>
-            <h3>Online Quizzes</h3>
-            <p>Attend available quizzes through a simple online examination interface.</p>
+    <p class="subtitle">
+        Designed to make online examinations simple and organized.
+    </p>
+
+    <div class="feature-grid">
+
+        <div class="feature">
+            <div class="feature-icon">📝</div>
+            <h3>Online Examinations</h3>
+            <p>Attempt available quizzes through an organized examination interface.</p>
         </div>
 
-        <div class="card">
-            <div class="icon">⚡</div>
-            <h3>Instant Results</h3>
-            <p>Get your quiz score immediately after submitting your answers.</p>
+        <div class="feature">
+            <div class="feature-icon">⚡</div>
+            <h3>Quick Evaluation</h3>
+            <p>Evaluate quiz performance and receive scores after submission.</p>
         </div>
 
-        <div class="card">
-            <div class="icon">📊</div>
-            <h3>Track Performance</h3>
-            <p>Review your quiz results and understand your learning progress.</p>
+        <div class="feature">
+            <div class="feature-icon">📊</div>
+            <h3>Performance Tracking</h3>
+            <p>Review examination results and monitor learning progress.</p>
         </div>
 
     </div>
+
 </section>
 
 <footer>
-    <p>© 2026 QuizApp | Online Examination System</p>
+    © 2026 QuizMaster | Quiz and Examination Application
+    <br><br>
+    Learn • Practice • Evaluate
 </footer>
 
 </body>

@@ -1,58 +1,140 @@
 
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <title>Available Quizzes</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Quizzes | QuizApp</title>
+
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
             font-family: Arial, sans-serif;
             background: #f2f4f8;
-            padding: 30px;
+            padding: 30px 15px;
         }
 
         .container {
-            max-width: 800px;
+            max-width: 900px;
             margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            color: #243b64;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 25px;
         }
 
         .quiz-card {
-            background: white;
-            padding: 20px;
-            margin: 15px 0;
-            border-radius: 10px;
+            border: 1px solid #ddd;
+            padding: 22px;
+            border-radius: 9px;
+            margin-bottom: 18px;
+        }
+
+        .quiz-card h3 {
+            color: #243b64;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            color: #666;
+            margin-bottom: 12px;
+        }
+
+        .details {
+            color: #555;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #3156a3;
+            color: white;
+            padding: 11px 17px;
+            border-radius: 6px;
+            text-decoration: none;
+            margin-right: 8px;
+        }
+
+        .btn:hover {
+            background: #243b64;
+        }
+
+        .empty {
+            background: #fff8e5;
+            padding: 18px;
+            border-radius: 7px;
+            color: #755b13;
+        }
+
+        .back {
+            display: block;
+            margin-top: 22px;
+            color: #3156a3;
+            text-decoration: none;
         }
     </style>
 </head>
+
 <body>
 
 <div class="container">
-    <h2>Available Quizzes</h2>
+
+    <h1>Manage Quizzes</h1>
+    <p class="subtitle">Create quizzes and manage their questions.</p>
+
+    <div th:if="${#lists.isEmpty(quizzes)}" class="empty">
+        No quizzes available. Create your first quiz.
+    </div>
 
     <div th:each="quiz : ${quizzes}" class="quiz-card">
 
-        <h3 th:text="${quiz.title}">Quiz Title</h3>
+        <h3 th:text="${quiz.title}"></h3>
 
-        <p th:text="${quiz.description}">
-            Quiz Description
-        </p>
+        <p class="description"
+           th:text="${quiz.description}"></p>
 
-        <p>
+        <div class="details">
             Duration:
-            <span th:text="${quiz.duration}"></span> minutes
-        </p>
+            <strong th:text="${quiz.duration}"></strong> minutes
+            <br><br>
 
-        <p>
             Total Marks:
-            <span th:text="${quiz.totalMarks}"></span>
-        </p>
+            <strong th:text="${quiz.totalMarks}"></strong>
+        </div>
+
+        <a class="btn"
+           th:href="@{/admin/quiz/{id}/questions/add(id=${quiz.id})}">
+            + Add Questions
+        </a>
+
+        <a class="btn"
+           th:href="@{/admin/quiz/{id}/questions(id=${quiz.id})}">
+            View Questions
+        </a>
 
     </div>
 
-    <p th:if="${#lists.isEmpty(quizzes)}">
-        No quizzes available yet.
-    </p>
+    <a class="back" th:href="@{/admin/quiz}">
+        ← Create New Quiz
+    </a>
 
-    <a href="/admin/quiz">Create Another Quiz</a>
 </div>
 
 </body>
